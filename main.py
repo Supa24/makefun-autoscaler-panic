@@ -9,6 +9,9 @@ LINE = (
 def main() -> None:
     import os
 
+    assert len(LINE.split("(")[0].split()) == 3, "exactly three words"
+    assert len(LINE) <= 140
+
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE)
